@@ -2497,7 +2497,38 @@ body.public-page {
   color: #ffffff;
 }
 
+.btn-golden-cup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+  background-size: 200% 200%;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.4);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-golden-cup:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.55);
+  background-position: right center;
+  color: #ffffff !important;
+}
+
+.btn-golden-cup:active {
+  transform: translateY(0) scale(0.98);
+}
+
 @keyframes gamesHubPulse {
+
   0%,
   100% {
     box-shadow: 0 2px 12px rgba(139, 92, 246, 0.4);
@@ -5894,8 +5925,17 @@ body.public-page {
 }
 
 @keyframes pulseLive {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.85); }
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
 }
 
 .cert-viewport {
@@ -5979,10 +6019,25 @@ body.public-page {
   z-index: 5;
 }
 
-.corner-tl { top: 6px; left: 6px; }
-.corner-tr { top: 6px; right: 6px; }
-.corner-bl { bottom: 6px; left: 6px; }
-.corner-br { bottom: 6px; right: 6px; }
+.corner-tl {
+  top: 6px;
+  left: 6px;
+}
+
+.corner-tr {
+  top: 6px;
+  right: 6px;
+}
+
+.corner-bl {
+  bottom: 6px;
+  left: 6px;
+}
+
+.corner-br {
+  bottom: 6px;
+  right: 6px;
+}
 
 .corner-outer {
   position: absolute;
@@ -5991,10 +6046,30 @@ body.public-page {
   border-color: #b38728;
   border-style: solid;
 }
-.corner-tl .corner-outer { top: 0; left: 0; border-width: 2.5px 0 0 2.5px; }
-.corner-tr .corner-outer { top: 0; right: 0; border-width: 2.5px 2.5px 0 0; }
-.corner-bl .corner-outer { bottom: 0; left: 0; border-width: 0 0 2.5px 2.5px; }
-.corner-br .corner-outer { bottom: 0; right: 0; border-width: 0 2.5px 2.5px 0; }
+
+.corner-tl .corner-outer {
+  top: 0;
+  left: 0;
+  border-width: 2.5px 0 0 2.5px;
+}
+
+.corner-tr .corner-outer {
+  top: 0;
+  right: 0;
+  border-width: 2.5px 2.5px 0 0;
+}
+
+.corner-bl .corner-outer {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2.5px 2.5px;
+}
+
+.corner-br .corner-outer {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2.5px 2.5px 0;
+}
 
 .corner-inner {
   position: absolute;
@@ -6003,10 +6078,30 @@ body.public-page {
   border-color: #d4af37;
   border-style: solid;
 }
-.corner-tl .corner-inner { top: 6px; left: 6px; border-width: 1.5px 0 0 1.5px; }
-.corner-tr .corner-inner { top: 6px; right: 6px; border-width: 1.5px 1.5px 0 0; }
-.corner-bl .corner-inner { bottom: 6px; left: 6px; border-width: 0 0 1.5px 1.5px; }
-.corner-br .corner-inner { bottom: 6px; right: 6px; border-width: 0 1.5px 1.5px 0; }
+
+.corner-tl .corner-inner {
+  top: 6px;
+  left: 6px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.corner-tr .corner-inner {
+  top: 6px;
+  right: 6px;
+  border-width: 1.5px 1.5px 0 0;
+}
+
+.corner-bl .corner-inner {
+  bottom: 6px;
+  left: 6px;
+  border-width: 0 0 1.5px 1.5px;
+}
+
+.corner-br .corner-inner {
+  bottom: 6px;
+  right: 6px;
+  border-width: 0 1.5px 1.5px 0;
+}
 
 .corner-accent-diamond {
   position: absolute;
@@ -6015,10 +6110,26 @@ body.public-page {
   background: #b38728;
   transform: rotate(45deg);
 }
-.corner-tl .corner-accent-diamond { top: 0; left: 0; }
-.corner-tr .corner-accent-diamond { top: 0; right: 0; }
-.corner-bl .corner-accent-diamond { bottom: 0; left: 0; }
-.corner-br .corner-accent-diamond { bottom: 0; right: 0; }
+
+.corner-tl .corner-accent-diamond {
+  top: 0;
+  left: 0;
+}
+
+.corner-tr .corner-accent-diamond {
+  top: 0;
+  right: 0;
+}
+
+.corner-bl .corner-accent-diamond {
+  bottom: 0;
+  left: 0;
+}
+
+.corner-br .corner-accent-diamond {
+  bottom: 0;
+  right: 0;
+}
 
 .corner-accent-dot {
   position: absolute;
@@ -6027,10 +6138,26 @@ body.public-page {
   border-radius: 50%;
   background: #d4af37;
 }
-.corner-tl .corner-accent-dot { top: 7px; left: 7px; }
-.corner-tr .corner-accent-dot { top: 7px; right: 7px; }
-.corner-bl .corner-accent-dot { bottom: 7px; left: 7px; }
-.corner-br .corner-accent-dot { bottom: 7px; right: 7px; }
+
+.corner-tl .corner-accent-dot {
+  top: 7px;
+  left: 7px;
+}
+
+.corner-tr .corner-accent-dot {
+  top: 7px;
+  right: 7px;
+}
+
+.corner-bl .corner-accent-dot {
+  bottom: 7px;
+  left: 7px;
+}
+
+.corner-br .corner-accent-dot {
+  bottom: 7px;
+  right: 7px;
+}
 
 /* Translucent Watermark */
 .cert-watermark {
@@ -6387,12 +6514,15 @@ body.public-page {
 .theme-kerala-emerald .cert-frame-outer {
   border-color: #0d5f5b;
 }
+
 .theme-kerala-emerald .cert-frame-middle {
   border-color: #d4af37;
 }
+
 .theme-kerala-emerald .cert-primary-heading {
   color: #0d5f5b;
 }
+
 .theme-kerala-emerald .cert-simulated-sign {
   color: #0d5f5b;
 }
@@ -6401,12 +6531,15 @@ body.public-page {
 .theme-classic-burgundy .cert-frame-outer {
   border-color: #881337;
 }
+
 .theme-classic-burgundy .cert-frame-middle {
   border-color: #d4af37;
 }
+
 .theme-classic-burgundy .cert-primary-heading {
   color: #881337;
 }
+
 .theme-classic-burgundy .cert-simulated-sign {
   color: #881337;
 }
@@ -6533,7 +6666,7 @@ body.public-page {
   border-radius: 50%;
   border: 2px solid #e2e8f0;
   background: #ffffff;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
 }
 
 .vcard-titles {
@@ -6840,11 +6973,13 @@ body.public-page {
   body.printing-membership-voucher * {
     visibility: hidden !important;
   }
+
   body.printing-membership-voucher #membership-voucher-modal,
   body.printing-membership-voucher #membership-voucher-modal .membership-voucher-card,
   body.printing-membership-voucher #membership-voucher-modal .membership-voucher-card * {
     visibility: visible !important;
   }
+
   body.printing-membership-voucher #membership-voucher-modal {
     position: absolute !important;
     left: 0 !important;
@@ -6853,14 +6988,16 @@ body.public-page {
     background: transparent !important;
     padding: 0 !important;
   }
+
   body.printing-membership-voucher .modal-header,
   body.printing-membership-voucher .voucher-modal-toolbar,
   body.printing-membership-voucher .modal-footer {
     display: none !important;
   }
+
   body.printing-membership-voucher .membership-voucher-card {
     box-shadow: none !important;
     border: 2px solid #065f46 !important;
     margin: 0 auto;
   }
-}
+}
