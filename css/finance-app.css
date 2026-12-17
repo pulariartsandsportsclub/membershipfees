@@ -9,12 +9,18 @@ body.finance-app-page {
   /* Typography & Rhythm Tokens */
   --pf-font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --pf-font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  --space-1: 0.25rem;  /* 4px */
-  --space-2: 0.5rem;   /* 8px */
-  --space-3: 0.75rem;  /* 12px */
-  --space-4: 1rem;     /* 16px */
-  --space-5: 1.25rem;  /* 20px */
-  --space-6: 1.5rem;   /* 24px */
+  --space-1: 0.25rem;
+  /* 4px */
+  --space-2: 0.5rem;
+  /* 8px */
+  --space-3: 0.75rem;
+  /* 12px */
+  --space-4: 1rem;
+  /* 16px */
+  --space-5: 1.25rem;
+  /* 20px */
+  --space-6: 1.5rem;
+  /* 24px */
 
   /* Refined Fintech Geometry & Subtle Layered Elevation */
   --border-radius: 12px;
@@ -215,7 +221,9 @@ body.finance-app-page :focus-visible {
 }
 
 @keyframes pfSpin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ---------- Main Container & Views ---------- */
@@ -235,8 +243,15 @@ body.finance-app-page :focus-visible {
 }
 
 @keyframes pfFadeIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ---------- Loading Skeleton ---------- */
@@ -458,10 +473,21 @@ body.finance-app-page :focus-visible {
   height: 3px;
 }
 
-.pf-kpi-income::before { background: var(--pf-green); }
-.pf-kpi-expense::before { background: var(--pf-red); }
-.pf-kpi-balance::before { background: var(--pf-indigo); }
-.pf-kpi-activity::before { background: #0f172a; }
+.pf-kpi-income::before {
+  background: var(--pf-green);
+}
+
+.pf-kpi-expense::before {
+  background: var(--pf-red);
+}
+
+.pf-kpi-balance::before {
+  background: var(--pf-indigo);
+}
+
+.pf-kpi-activity::before {
+  background: #0f172a;
+}
 
 .pf-kpi-head {
   display: flex;
@@ -479,10 +505,25 @@ body.finance-app-page :focus-visible {
   flex-shrink: 0;
 }
 
-.pf-icon-income { background: var(--pf-green-bg); color: var(--pf-green-dark); }
-.pf-icon-expense { background: var(--pf-red-bg); color: var(--pf-red-dark); }
-.pf-icon-neutral { background: var(--pf-indigo-bg); color: var(--pf-indigo); }
-.pf-icon-gold { background: var(--pf-gold-bg); color: var(--pf-gold-fg); }
+.pf-icon-income {
+  background: var(--pf-green-bg);
+  color: var(--pf-green-dark);
+}
+
+.pf-icon-expense {
+  background: var(--pf-red-bg);
+  color: var(--pf-red-dark);
+}
+
+.pf-icon-neutral {
+  background: var(--pf-indigo-bg);
+  color: var(--pf-indigo);
+}
+
+.pf-icon-gold {
+  background: var(--pf-gold-bg);
+  color: var(--pf-gold-fg);
+}
 
 .pf-kpi-label {
   font-size: 0.7rem;
@@ -513,8 +554,13 @@ body.finance-app-page :focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-.text-positive { color: var(--pf-green-dark) !important; }
-.text-negative { color: var(--pf-red-dark) !important; }
+.text-positive {
+  color: var(--pf-green-dark) !important;
+}
+
+.text-negative {
+  color: var(--pf-red-dark) !important;
+}
 
 /* ---------- Standard Pro White Card ---------- */
 .pf-card {
@@ -683,8 +729,13 @@ body.finance-app-page :focus-visible {
   margin-right: 6px;
 }
 
-.pf-dot-income { background: var(--pf-green); }
-.pf-dot-expense { background: var(--pf-red); }
+.pf-dot-income {
+  background: var(--pf-green);
+}
+
+.pf-dot-expense {
+  background: var(--pf-red);
+}
 
 .pf-legend-title {
   font-size: 0.7rem;
@@ -900,9 +951,23 @@ body.finance-app-page :focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-.pf-pill-green { background: var(--pf-green-bg); color: var(--pf-green-dark); border: 1px solid var(--pf-green-border); }
-.pf-pill-red { background: var(--pf-red-bg); color: var(--pf-red-dark); border: 1px solid var(--pf-red-border); }
-.pf-pill-neutral { background: var(--pf-indigo-bg); color: var(--pf-indigo); border: 1px solid var(--pf-indigo-border); }
+.pf-pill-green {
+  background: var(--pf-green-bg);
+  color: var(--pf-green-dark);
+  border: 1px solid var(--pf-green-border);
+}
+
+.pf-pill-red {
+  background: var(--pf-red-bg);
+  color: var(--pf-red-dark);
+  border: 1px solid var(--pf-red-border);
+}
+
+.pf-pill-neutral {
+  background: var(--pf-indigo-bg);
+  color: var(--pf-indigo);
+  border: 1px solid var(--pf-indigo-border);
+}
 
 /* ---------- Surplus Visual Indicator Banner ---------- */
 .pf-surplus-banner {
@@ -1066,13 +1131,33 @@ body.finance-app-page .btn-action-icon:hover {
   border-color: var(--pf-accent);
 }
 
-.pf-col-date { width: 140px; }
-.pf-col-type { width: 100px; }
-.pf-col-cat { width: 130px; }
-.pf-col-mode { width: 90px; }
-.pf-col-handler { width: 120px; }
-.pf-col-amount { width: 120px; }
-.pf-col-actions { width: 120px; }
+.pf-col-date {
+  width: 140px;
+}
+
+.pf-col-type {
+  width: 100px;
+}
+
+.pf-col-cat {
+  width: 130px;
+}
+
+.pf-col-mode {
+  width: 90px;
+}
+
+.pf-col-handler {
+  width: 120px;
+}
+
+.pf-col-amount {
+  width: 120px;
+}
+
+.pf-col-actions {
+  width: 120px;
+}
 
 .pf-txn-card-list {
   display: flex;
@@ -1137,12 +1222,19 @@ body.finance-app-page .btn-action-icon:hover {
 }
 
 @media (min-width: 820px) {
-  .pf-txn-card-list { display: none; }
-  #finance-table-wrapper { display: block; }
+  .pf-txn-card-list {
+    display: none;
+  }
+
+  #finance-table-wrapper {
+    display: block;
+  }
 }
 
 @media (max-width: 819px) {
-  #finance-table-wrapper { display: none !important; }
+  #finance-table-wrapper {
+    display: none !important;
+  }
 }
 
 /* ---------- Frosted White Fixed Bottom Navigation Bar ---------- */
@@ -1255,8 +1347,15 @@ body.finance-app-page .btn-action-icon:hover {
 }
 
 @keyframes pfSlideUp {
-  from { transform: translateY(18px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .pf-sheet-handle {
@@ -1366,7 +1465,10 @@ body.finance-app-page .modal-backdrop {
 
 /* ---------- Reduced Motion Compliance ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -1375,6 +1477,7 @@ body.finance-app-page .modal-backdrop {
 }
 
 @media print {
+
   .pf-bottom-nav,
   .pf-sheet-overlay,
   .pf-header-right,
@@ -1383,11 +1486,13 @@ body.finance-app-page .modal-backdrop {
   .finance-toolbar {
     display: none !important;
   }
+
   body.finance-app-page {
     padding-bottom: 0;
     background: #ffffff;
     color: #000000;
   }
+
   .pf-view {
     display: block !important;
   }
