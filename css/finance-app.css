@@ -1118,17 +1118,43 @@ body.finance-app-page .badge-expense {
   color: var(--pf-red-dark);
 }
 
+body.finance-app-page .txn-actions-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 body.finance-app-page .btn-action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 38px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
   background: var(--pf-surface-subtle);
   color: var(--pf-text);
   border: 1px solid var(--pf-border);
-  border-radius: 6px;
+  border-radius: var(--pf-radius-sm);
 }
 
 body.finance-app-page .btn-action-icon:hover {
   background: var(--pf-accent);
   color: var(--pf-accent-fg);
   border-color: var(--pf-accent);
+}
+
+body.finance-app-page .btn-invoice {
+  background: var(--pf-indigo-bg);
+  color: var(--pf-indigo);
+  border-color: var(--pf-indigo-border);
+}
+
+body.finance-app-page .btn-invoice:hover {
+  background: var(--pf-indigo);
+  color: #ffffff;
+  border-color: var(--pf-indigo);
 }
 
 .pf-col-date {
