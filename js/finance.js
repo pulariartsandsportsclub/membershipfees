@@ -25,6 +25,10 @@
 
   let monthlyChartInstance = null;
   let categoryChartInstance = null;
+  let summaryChartInstance = null;
+  let currentView = 'home';           // 'home' | 'records' | 'reports' | 'more'
+  let currentReportSubtab = 'overview'; // 'overview' | 'summary'
+  let currentPeriod = 'all';          // 'all' | 'month' | 'quarter' | 'year'
 
   // DOM Elements
   const elements = {
@@ -307,6 +311,11 @@
       if (elements.expenseRatioBar) elements.expenseRatioBar.style.width = `${expPct}%`;
       if (elements.incomeRatioText) elements.incomeRatioText.textContent = `${incPct}%`;
       if (elements.expenseRatioText) elements.expenseRatioText.textContent = `${expPct}%`;
+
+      const incPctHome = document.getElementById('stat-income-pct-home');
+      const expPctHome = document.getElementById('stat-expense-pct-home');
+      if (incPctHome) incPctHome.textContent = `${incPct}% share`;
+      if (expPctHome) expPctHome.textContent = `${expPct}% share`;
     }
 
     // Average Transaction Amount
@@ -521,7 +530,44 @@
     }).join('');
 
     if (elements.cardsContainer) {
-      elements.cardsContainer.innerHTML = '';
+      elements.cardsContainer.innerHTML = list.map((item, index) => {
+        const isIncome = (item.Type || '').toLowerCase() === 'income';
+        const typeBadgeClass = isIncome ? 'badge-income' : 'badge-expense';
+        const typeLabel = isIncome ? 'Income' : 'Expense';
+        const typeSign = isIncome ? '+' : '-';
+        const amountClass = isIncome ? 'text-positive' : 'text-negative';
+        const creator = item.CreatedBy || item.ReceivedBy || item.AuthorizedBy || 'Admin';
+        const hasInvoice = item.InvoiceUrl && item.InvoiceUrl.trim() !== '';
+
+        return `
+          <div class="pf-txn-card">
+            <div class="pf-txn-card-top">
+              <div>
+                <div class="pf-txn-card-title">${escapeHtml(item.Title || 'Untitled')}</div>
+                <div class="pf-txn-card-meta">${formatDate(item.Date)} &bull; ${escapeHtml(item.ID || 'TXN-' + (index + 1))} &bull; ${escapeHtml(creator)}</div>
+              </div>
+              <div class="pf-txn-card-amt ${amountClass}">${typeSign} ${formatINR(item.Amount)}</div>
+            </div>
+            <div class="pf-txn-card-bottom">
+              <div class="pf-txn-tags">
+                <span class="txn-type-badge ${typeBadgeClass}"><span class="badge-dot"></span>${typeLabel}</span>
+                <span class="category-pill">${escapeHtml(item.Category || 'General')}</span>
+                <span class="payment-badge payment-${(item.PaymentMode || 'cash').toLowerCase().replace(/\s+/g, '')}">${escapeHtml(item.PaymentMode || 'Cash')}</span>
+              </div>
+              <div class="txn-actions-group">
+                ${hasInvoice ? `
+                  <a href="${escapeHtml(item.InvoiceUrl)}" target="_blank" rel="noopener noreferrer" class="btn-action-icon btn-invoice">
+                    <span>Bill</span>
+                  </a>
+                ` : ''}
+                <button type="button" class="btn-action-icon btn-view-voucher" data-id="${escapeHtml(item.ID || '')}">
+                  <span>View</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     // Attach Voucher Click Handlers
@@ -540,8 +586,318 @@
   function renderVisualCharts() {
     if (typeof Chart === 'undefined') return;
 
-    // Income vs Expense Pie Chart
+    // Home Income vs Expense Pie Chart
     renderIncomeExpensePieChart();
+
+    // Financial Overview & Summary Report Analytics
+    renderReportsAnalytics();
+  }
+
+  /**
+   * Filter transactions by selected reporting period ('all' | 'month' | 'quarter' | 'year')
+   */
+  function getTransactionsForPeriod(period) {
+    if (period === 'all') return rawTransactions;
+
+    const now = new Date();
+    const curYear = now.getFullYear();
+    const curMonth = now.getMonth();
+
+    return rawTransactions.filter(item => {
+      if (!item.Date) return false;
+      const d = new Date(item.Date);
+      if (isNaN(d.getTime())) return false;
+
+      if (period === 'month') {
+        return d.getFullYear() === curYear && d.getMonth() === curMonth;
+      }
+      if (period === 'quarter') {
+        const threeMonthsAgo = new Date(curYear, curMonth - 2, 1);
+        return d >= threeMonthsAgo && d <= now;
+      }
+      if (period === 'year') {
+        return d.getFullYear() === curYear;
+      }
+      return true;
+    });
+  }
+
+  /**
+   * Render Financial Overview & Summary Report Views
+   */
+  function renderReportsAnalytics() {
+    const periodList = getTransactionsForPeriod(currentPeriod);
+    let inc = 0;
+    let exp = 0;
+    let incCount = 0;
+    let expCount = 0;
+
+    periodList.forEach(item => {
+      const amt = parseFloat(item.Amount) || 0;
+      const type = (item.Type || '').toLowerCase();
+      if (type === 'income') {
+        inc += amt;
+        incCount++;
+      } else if (type === 'expense') {
+        exp += amt;
+        expCount++;
+      }
+    });
+
+    const net = inc - exp;
+    const totalSum = inc + exp;
+    const incPct = totalSum > 0 ? ((inc / totalSum) * 100).toFixed(1) : '0.0';
+    const expPct = totalSum > 0 ? ((exp / totalSum) * 100).toFixed(1) : '0.0';
+    const isSurplus = net >= 0;
+    const margin = inc > 0 ? ((Math.abs(net) / inc) * 100).toFixed(1) : '0.0';
+
+    // Period label
+    const periodLabels = {
+      all: 'All Time',
+      month: 'This Month',
+      quarter: 'Last 3 Months',
+      year: 'This Year'
+    };
+    const ovLabel = document.getElementById('overview-period-label');
+    if (ovLabel) ovLabel.textContent = periodLabels[currentPeriod] || 'All Time';
+
+    // Overview Cash Flow Bar
+    const ovFlowInc = document.getElementById('overview-flow-income');
+    const ovFlowExp = document.getElementById('overview-flow-expense');
+    const ovIncPct = document.getElementById('overview-inc-pct');
+    const ovExpPct = document.getElementById('overview-exp-pct');
+    if (ovFlowInc && ovFlowExp) {
+      ovFlowInc.style.width = totalSum > 0 ? `${incPct}%` : '50%';
+      ovFlowExp.style.width = totalSum > 0 ? `${expPct}%` : '50%';
+    }
+    if (ovIncPct) ovIncPct.textContent = `${incPct}%`;
+    if (ovExpPct) ovExpPct.textContent = `${expPct}%`;
+
+    // Overview Quick Access Counts
+    const ovIncCnt = document.getElementById('ov-income-count');
+    const ovExpCnt = document.getElementById('ov-expense-count');
+    const ovTotCnt = document.getElementById('ov-total-count');
+    if (ovIncCnt) ovIncCnt.textContent = incCount;
+    if (ovExpCnt) ovExpCnt.textContent = expCount;
+    if (ovTotCnt) ovTotCnt.textContent = periodList.length;
+
+    // Summary Report KPIs
+    const sumIncEl = document.getElementById('sum-income');
+    const sumExpEl = document.getElementById('sum-expense');
+    const sumNetEl = document.getElementById('sum-net');
+    const sumActEl = document.getElementById('sum-activity');
+    if (sumIncEl) sumIncEl.textContent = formatINR(inc);
+    if (sumExpEl) sumExpEl.textContent = formatINR(exp);
+    if (sumNetEl) {
+      sumNetEl.textContent = (net >= 0 ? '+ ' : '- ') + formatINR(Math.abs(net));
+      sumNetEl.className = 'pf-kpi-value ' + (isSurplus ? 'text-positive' : 'text-negative');
+    }
+    if (sumActEl) sumActEl.textContent = `${periodList.length} Total`;
+
+    // Summary Donut Center & Legend
+    const sumDonutVal = document.getElementById('sum-donut-val');
+    const sumDonutSub = document.getElementById('sum-donut-sub');
+    const sumLegInc = document.getElementById('sum-legend-income');
+    const sumLegExp = document.getElementById('sum-legend-expense');
+    if (sumDonutVal) {
+      sumDonutVal.textContent = formatINR(Math.abs(net));
+      sumDonutVal.className = 'pf-donut-center-val ' + (isSurplus ? 'text-positive' : 'text-negative');
+    }
+    if (sumDonutSub) {
+      sumDonutSub.textContent = net > 0 ? 'Surplus Fund' : (net < 0 ? 'Deficit' : 'Balanced');
+      sumDonutSub.style.color = isSurplus ? '#059669' : '#dc2626';
+    }
+    if (sumLegInc) sumLegInc.textContent = `${formatINR(inc)} (${incPct}%)`;
+    if (sumLegExp) sumLegExp.textContent = `${formatINR(exp)} (${expPct}%)`;
+
+    // Summary Surplus Banner
+    const banner = document.getElementById('sum-surplus-banner');
+    const bannerIcon = document.getElementById('sum-surplus-icon');
+    const bannerTitle = document.getElementById('sum-surplus-title');
+    const bannerDesc = document.getElementById('sum-surplus-desc');
+    if (banner) {
+      banner.classList.toggle('is-deficit', !isSurplus);
+      if (bannerIcon) bannerIcon.textContent = isSurplus ? '✓' : '!';
+      if (bannerTitle) bannerTitle.textContent = isSurplus ? 'You are in Surplus' : 'Expenses Exceed Income';
+      if (bannerDesc) {
+        bannerDesc.textContent = `Net balance is ${net >= 0 ? '' : '-'}${formatINR(Math.abs(net))} (${margin}% margin)`;
+      }
+    }
+
+    // Render Monthly Trend Chart & Summary Donut
+    renderMonthlyTrendChart(periodList);
+    renderSummaryPieChart(inc, exp, incPct, expPct);
+  }
+
+  /**
+   * Read active theme CSS tokens for Chart.js
+   */
+  function getChartThemeTokens() {
+    const cs = getComputedStyle(document.body);
+    return {
+      cardBg: cs.getPropertyValue('--pf-card').trim() || '#ffffff',
+      borderColor: cs.getPropertyValue('--pf-border').trim() || '#e4e4e7',
+      mutedColor: cs.getPropertyValue('--pf-muted').trim() || '#52525b',
+      textColor: cs.getPropertyValue('--pf-text').trim() || '#09090b'
+    };
+  }
+
+  /**
+   * Render Monthly Income & Expense Line/Area Chart
+   */
+  function renderMonthlyTrendChart(list) {
+    const canvas = document.getElementById('chart-monthly-trend');
+    if (!canvas) return;
+
+    const grouped = {};
+    list.forEach(item => {
+      if (!item.Date) return;
+      const d = new Date(item.Date);
+      if (isNaN(d.getTime())) return;
+
+      const key = currentPeriod === 'month'
+        ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+        : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+
+      if (!grouped[key]) grouped[key] = { income: 0, expense: 0 };
+      const amt = parseFloat(item.Amount) || 0;
+      const type = (item.Type || '').toLowerCase();
+      if (type === 'income') grouped[key].income += amt;
+      else if (type === 'expense') grouped[key].expense += amt;
+    });
+
+    const keys = Object.keys(grouped).sort();
+    const labels = keys.map(k => {
+      const parts = k.split('-');
+      if (parts.length === 3) {
+        const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      }
+      const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
+      return dt.toLocaleDateString('en-IN', { month: 'short', year: '2-digit' });
+    });
+
+    const incData = keys.map(k => grouped[k].income);
+    const expData = keys.map(k => grouped[k].expense);
+
+    if (monthlyChartInstance) {
+      monthlyChartInstance.destroy();
+    }
+
+    const theme = getChartThemeTokens();
+    const ctx = canvas.getContext('2d');
+    monthlyChartInstance = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels.length ? labels : ['No Data'],
+        datasets: [
+          {
+            label: 'Income',
+            data: incData.length ? incData : [0],
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16, 185, 129, 0.12)',
+            borderWidth: 2,
+            tension: 0.3,
+            fill: true,
+            pointRadius: 3,
+            pointBackgroundColor: '#10b981'
+          },
+          {
+            label: 'Expense',
+            data: expData.length ? expData : [0],
+            borderColor: '#ef4444',
+            backgroundColor: 'rgba(239, 68, 68, 0.10)',
+            borderWidth: 2,
+            tension: 0.3,
+            fill: true,
+            pointRadius: 3,
+            pointBackgroundColor: '#ef4444'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'start',
+            labels: {
+              usePointStyle: true,
+              boxWidth: 8,
+              color: theme.textColor,
+              font: { size: 11.5, weight: '700' }
+            }
+          },
+          tooltip: {
+            callbacks: {
+              label: (c) => ` ${c.dataset.label}: ${formatINR(c.raw || 0)}`
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 10.5 }, color: theme.mutedColor }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: theme.borderColor },
+            ticks: {
+              font: { size: 10.5 },
+              color: theme.mutedColor,
+              callback: (v) => v >= 1000 ? '₹' + (v / 1000).toFixed(0) + 'k' : '₹' + v
+            }
+          }
+        }
+      }
+    });
+  }
+
+  /**
+   * Render Summary Report Doughnut Chart
+   */
+  function renderSummaryPieChart(inc, exp, incPct, expPct) {
+    const canvas = document.getElementById('chart-summary-pie');
+    if (!canvas) return;
+
+    if (summaryChartInstance) {
+      summaryChartInstance.destroy();
+    }
+
+    const theme = getChartThemeTokens();
+    const total = inc + exp;
+    const ctx = canvas.getContext('2d');
+    summaryChartInstance = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: [`Income (${incPct}%)`, `Expenses (${expPct}%)`],
+        datasets: [{
+          data: total > 0 ? [inc, exp] : [1, 1],
+          backgroundColor: ['#10b981', '#ef4444'],
+          borderWidth: 2,
+          borderColor: theme.cardBg,
+          borderRadius: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '70%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (c) => {
+                const isInc = c.dataIndex === 0;
+                return ` ${isInc ? 'Income' : 'Expenses'}: ${formatINR(c.raw || 0)} (${isInc ? incPct : expPct}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
   }
 
   /**
@@ -577,11 +933,11 @@
     const centerStatusEl = document.getElementById('chart-center-status');
     if (centerBalanceEl) {
       centerBalanceEl.textContent = (netBalance >= 0 ? '+' : '-') + formatINR(Math.abs(netBalance));
-      centerBalanceEl.className = 'chart-center-val ' + textThemeClass;
+      centerBalanceEl.className = 'pf-donut-center-val ' + textThemeClass;
     }
     if (centerStatusEl) {
       centerStatusEl.textContent = statusText;
-      centerStatusEl.className = statusChipClass;
+      centerStatusEl.className = 'pf-donut-center-sub ' + textThemeClass;
     }
 
     // Update Mini Stat Cards Elements
@@ -647,6 +1003,7 @@
       categoryChartInstance.destroy();
     }
 
+    const theme = getChartThemeTokens();
     const ctx = canvas.getContext('2d');
     categoryChartInstance = new Chart(ctx, {
       type: 'doughnut',
@@ -656,10 +1013,10 @@
           data: totalSum > 0 ? data : [1, 1],
           backgroundColor: backgroundColors,
           hoverBackgroundColor: hoverColors,
-          borderWidth: 3,
-          borderColor: '#ffffff',
-          hoverOffset: 6,
-          borderRadius: 4
+          borderWidth: 2,
+          borderColor: theme.cardBg,
+          hoverOffset: 4,
+          borderRadius: 2
         }]
       },
       options: {
@@ -668,13 +1025,7 @@
         cutout: '70%',
         plugins: {
           legend: {
-            position: 'bottom',
-            labels: {
-              boxWidth: 12,
-              padding: 14,
-              font: { family: "'Segoe UI', system-ui, -apple-system, sans-serif", size: 11.5, weight: '700' },
-              color: '#1e293b'
-            }
+            display: false
           },
           tooltip: {
             backgroundColor: 'rgba(15, 23, 42, 0.94)',
@@ -1003,10 +1354,128 @@
       elements.btnExportCsv.addEventListener('click', exportCSV);
     }
 
+    const btnExportRecords = document.getElementById('btn-export-csv-records');
+    if (btnExportRecords) btnExportRecords.addEventListener('click', exportCSV);
+
+    const btnMoreCsv = document.getElementById('btn-more-csv');
+    if (btnMoreCsv) btnMoreCsv.addEventListener('click', exportCSV);
+
     // Print Statement
     if (elements.btnPrintStatement) {
       elements.btnPrintStatement.addEventListener('click', printReport);
     }
+
+    // Bottom Navigation & View Switching
+    function switchAppView(viewName) {
+      currentView = viewName;
+      document.querySelectorAll('.pf-view').forEach(v => {
+        v.classList.toggle('active', v.id === `view-${viewName}`);
+      });
+      document.querySelectorAll('.pf-nav-item[data-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
+      });
+      const backBtn = document.getElementById('pf-btn-back');
+      if (backBtn) {
+        backBtn.classList.toggle('visible', viewName !== 'home');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (viewName === 'reports') {
+        renderReportsAnalytics();
+      }
+    }
+
+    function switchReportSubtab(subtabName) {
+      currentReportSubtab = subtabName;
+      document.querySelectorAll('.pf-subtab-btn').forEach(b => {
+        const isActive = b.getAttribute('data-subtab') === subtabName;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      const ovDiv = document.getElementById('subview-overview');
+      const sumDiv = document.getElementById('subview-summary');
+      const heading = document.getElementById('reports-page-heading');
+      if (ovDiv) ovDiv.style.display = subtabName === 'overview' ? 'block' : 'none';
+      if (sumDiv) sumDiv.style.display = subtabName === 'summary' ? 'block' : 'none';
+      if (heading) heading.textContent = subtabName === 'overview' ? 'Financial Overview' : 'Summary Report';
+      renderReportsAnalytics();
+    }
+
+    document.querySelectorAll('.pf-nav-item[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchAppView(btn.getAttribute('data-view'));
+      });
+    });
+
+    const backBtn = document.getElementById('pf-btn-back');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => switchAppView('home'));
+    }
+
+    const homeToOverview = document.getElementById('btn-home-to-overview');
+    if (homeToOverview) {
+      homeToOverview.addEventListener('click', () => {
+        switchAppView('reports');
+        switchReportSubtab('overview');
+      });
+    }
+
+    const homeToRecords = document.getElementById('btn-home-to-records');
+    if (homeToRecords) {
+      homeToRecords.addEventListener('click', () => switchAppView('records'));
+    }
+
+    document.querySelectorAll('.pf-subtab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchReportSubtab(btn.getAttribute('data-subtab'));
+      });
+    });
+
+    document.querySelectorAll('.pf-period-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.pf-period-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentPeriod = pill.getAttribute('data-period') || 'all';
+        renderReportsAnalytics();
+      });
+    });
+
+    // Overview quick jump rows -> Records filtered by type
+    document.querySelectorAll('.pf-nav-row[data-jump-type]').forEach(row => {
+      row.addEventListener('click', () => {
+        const jumpType = row.getAttribute('data-jump-type') || 'all';
+        currentFilter.type = jumpType;
+        elements.typeButtons.forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-type') === jumpType);
+        });
+        applyFiltersAndRender();
+        switchAppView('records');
+      });
+    });
+
+    // Quick Actions '+' Bottom Sheet
+    const quickSheet = document.getElementById('pf-quick-sheet');
+    const fabBtn = document.getElementById('pf-btn-fab');
+    const closeSheetBtn = document.getElementById('pf-close-sheet');
+    const closeSheet = () => quickSheet && quickSheet.classList.remove('active');
+
+    if (fabBtn && quickSheet) {
+      fabBtn.addEventListener('click', () => quickSheet.classList.add('active'));
+    }
+    if (closeSheetBtn) {
+      closeSheetBtn.addEventListener('click', closeSheet);
+    }
+    if (quickSheet) {
+      quickSheet.addEventListener('click', (e) => {
+        if (e.target === quickSheet) closeSheet();
+      });
+    }
+
+    const sheetCsv = document.getElementById('sheet-btn-csv');
+    const sheetPrint = document.getElementById('sheet-btn-print');
+    const sheetSync = document.getElementById('sheet-btn-sync');
+    if (sheetCsv) sheetCsv.addEventListener('click', () => { closeSheet(); exportCSV(); });
+    if (sheetPrint) sheetPrint.addEventListener('click', () => { closeSheet(); printReport(); });
+    if (sheetSync) sheetSync.addEventListener('click', () => { closeSheet(); fetchLiveData(true); });
 
     // Modal controls
     if (elements.voucherCloseBtn) {
@@ -1019,10 +1488,13 @@
       elements.voucherPrintBtn.addEventListener('click', printSingleVoucher);
     }
 
-    // ESC key closes modal
+    // ESC key closes modal or quick sheet
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && elements.voucherModal && elements.voucherModal.classList.contains('active')) {
-        closeVoucherModal();
+      if (e.key === 'Escape') {
+        if (elements.voucherModal && elements.voucherModal.classList.contains('active')) {
+          closeVoucherModal();
+        }
+        closeSheet();
       }
     });
   }

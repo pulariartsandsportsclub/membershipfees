@@ -8,316 +8,719 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-BBBX3G8P1P');
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pulari Finance – Financial Accounts & Transactions Dashboard | Pulari Club</title>
+  <title>Pulari Finance – Financial Management &amp; Accounts | Pulari Club</title>
   <meta name="description"
     content="Public financial management dashboard for Pulari Arts & Sports Club. Real-time income and expense tracking, receipts, vouchers, and statements.">
   <link rel="icon" type="image/png" href="PULARI.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/finance-app.css">
   <!-- Chart.js for analytics -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 
-<body class="public-page finance-page">
+<body class="public-page finance-page finance-app-page">
 
-  <!-- Sticky Top Header -->
-  <header class="public-header">
-    <div class="public-header-inner">
-      <div class="public-brand">
-        <img src="PULARI.png" alt="Pulari Arts & Sports Club Logo">
-        <div>
+  <!-- Swiss Sticky Header -->
+  <header class="pf-header">
+    <div class="pf-header-inner">
+      <div class="pf-header-left">
+        <button type="button" class="pf-header-back" id="pf-btn-back" aria-label="Back to Home" title="Back to Home">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="M12 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <img src="PULARI.png" alt="Pulari Arts & Sports Club Logo" class="pf-logo">
+        <div class="pf-brand-text">
           <h1>Pulari Arts and Sports Club</h1>
-          <span>Financial Management & Accounts</span>
+          <span>Financial Management &amp; Accounts</span>
         </div>
       </div>
-      <div class="public-header-actions">
-        <a href="https://quantuma.github.io/Pulari-GoldenCup/" class="btn-golden-cup" id="btn-golden-cup" title="Pulari Golden Cup">🏆 Pulari Golden Cup</a>
-        <a href="dashboard.html" class="btn btn-outline btn-sm"
-          style="color: #e2e8f0; border-color: rgba(255,255,255,0.25); text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; font-weight: 600; border-radius: 9999px;">
-          👥 Monthly payments
-        </a>
-        <a href="games.html" class="btn-games-hub" id="btn-open-games" title="Club Arcade & Games">🎮 Games</a>
-        <button type="button" class="btn-refresh-finance" id="btn-finance-refresh"
-          title="Reload fresh data from Google Sheet">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+
+      <div class="pf-header-right">
+        <button type="button" class="pf-icon-btn" id="btn-finance-refresh" aria-label="Refresh financial data" title="Reload fresh data from Google Sheet">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M23 4v6h-6" />
+            <path d="M1 20v-6h6" />
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
           </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Financial Dashboard Container -->
-  <main class="finance-main">
+  <!-- Main App Shell -->
+  <main class="pf-main">
 
-    <!-- 4 Key Metric Summary KPI Cards -->
-    <section class="finance-kpi-grid">
-      <!-- 1. Total Income -->
-      <div class="kpi-card">
-        <div class="kpi-top-row">
-          <div class="kpi-title-wrap">
-            <span class="kpi-title">Total Income</span>
+    <!-- Loading Skeleton -->
+    <div id="finance-skeleton" class="pf-skeleton">
+      <div class="loading-spinner pf-skeleton-spinner"></div>
+      <p class="pf-skeleton-text">Fetching live transaction records from Google Sheet...</p>
+    </div>
+
+    <!-- ================================================================
+         SCREEN 1: HOME DASHBOARD
+         ================================================================ -->
+    <section class="pf-view active" id="view-home">
+
+      <!-- Pulari Golden Cup Promotional Banner -->
+      <a href="https://quantuma.github.io/Pulari-GoldenCup/" class="pf-promo-banner" id="btn-golden-cup">
+        <div class="pf-promo-left">
+          <div class="pf-promo-trophy" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
           </div>
-          <div class="kpi-icon-badge icon-income-bg">📈</div>
+          <div class="pf-promo-text">
+            <h2>Pulari Golden Cup</h2>
+            <p>Income and expense report</p>
+          </div>
         </div>
-        <div class="kpi-stat-number text-positive" id="stat-total-income">₹0</div>
-        <div class="kpi-footer-row">
-          <span id="stat-income-count">0 Records</span>
-          <span class="status-chip chip-positive">Income Flow</span>
+        <span class="pf-promo-cta">View Details &rarr;</span>
+      </a>
+
+      <!-- Quick-Access Buttons (Golden Cup, Games, Membership) -->
+      <div class="pf-quick-grid">
+        <a href="https://quantuma.github.io/Pulari-GoldenCup/" class="pf-quick-btn pf-q-gold">
+          <span class="pf-q-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+          </span>
+          <span>Golden Cup</span>
+        </a>
+        <a href="games.html" class="pf-quick-btn pf-q-purple">
+          <span class="pf-q-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="6" y1="12" x2="10" y2="12" />
+              <line x1="8" y1="10" x2="8" y2="14" />
+              <line x1="15" y1="13" x2="15.01" y2="13" />
+              <line x1="18" y1="11" x2="18.01" y2="11" />
+              <rect x="2" y="6" width="20" height="12" rx="2" />
+            </svg>
+          </span>
+          <span>Games</span>
+        </a>
+        <a href="dashboard.html" class="pf-quick-btn pf-q-teal">
+          <span class="pf-q-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </span>
+          <span>Membership</span>
+        </a>
+      </div>
+
+      <!-- 4 Key Metric Cards (Visible Immediately) -->
+      <div class="pf-kpi-grid">
+        <!-- Total Income -->
+        <div class="pf-kpi-card pf-kpi-income">
+          <div class="pf-kpi-head">
+            <span class="pf-kpi-icon pf-icon-income" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                <polyline points="17 6 23 6 23 12" />
+              </svg>
+            </span>
+            <span class="pf-kpi-label">Total Income</span>
+          </div>
+          <div class="pf-kpi-value text-positive" id="stat-total-income">₹0</div>
+          <div class="pf-kpi-sub">
+            <span id="stat-income-count">0 Records</span>
+            <span class="text-positive" id="stat-income-pct-home">0%</span>
+          </div>
+        </div>
+
+        <!-- Total Expenses -->
+        <div class="pf-kpi-card pf-kpi-expense">
+          <div class="pf-kpi-head">
+            <span class="pf-kpi-icon pf-icon-expense" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" />
+                <polyline points="17 18 23 18 23 12" />
+              </svg>
+            </span>
+            <span class="pf-kpi-label">Total Expenses</span>
+          </div>
+          <div class="pf-kpi-value text-negative" id="stat-total-expense">₹0</div>
+          <div class="pf-kpi-sub">
+            <span id="stat-expense-count">0 Records</span>
+            <span class="text-negative" id="stat-expense-pct-home">0%</span>
+          </div>
+        </div>
+
+        <!-- Net Balance -->
+        <div class="pf-kpi-card pf-kpi-balance">
+          <div class="pf-kpi-head">
+            <span class="pf-kpi-icon pf-icon-income" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </span>
+            <span class="pf-kpi-label">Net Balance</span>
+          </div>
+          <div class="pf-kpi-value text-positive" id="stat-net-balance">₹0</div>
+          <div class="pf-kpi-sub">
+            <span id="stat-balance-badge">Surplus Fund</span>
+          </div>
+        </div>
+
+        <!-- Accounts Activity -->
+        <div class="pf-kpi-card pf-kpi-activity">
+          <div class="pf-kpi-head">
+            <span class="pf-kpi-icon pf-icon-neutral" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg>
+            </span>
+            <span class="pf-kpi-label">Accounts Activity</span>
+          </div>
+          <div class="pf-kpi-value" id="stat-total-count">0 Total</div>
+          <div class="pf-kpi-sub">
+            <span>Avg: <strong id="stat-avg-amount">₹0</strong></span>
+            <span id="stat-invoice-count">0 Bills</span>
+          </div>
         </div>
       </div>
 
-      <!-- 2. Total Expenses -->
-      <div class="kpi-card">
-        <div class="kpi-top-row">
-          <div class="kpi-title-wrap">
-            <span class="kpi-title">Total Expenses</span>
-          </div>
-          <div class="kpi-icon-badge icon-expense-bg">📉</div>
+      <!-- Income vs Expense Donut Card -->
+      <div class="pf-card">
+        <div class="pf-card-header">
+          <h3 class="pf-card-title">Income vs Expense</h3>
+          <button type="button" class="pf-link-btn" id="btn-home-to-overview">
+            Overview &rsaquo;
+          </button>
         </div>
-        <div class="kpi-stat-number text-negative" id="stat-total-expense">₹0</div>
-        <div class="kpi-footer-row">
-          <span id="stat-expense-count">0 Records</span>
-          <span class="status-chip chip-negative">Expense Flow</span>
+
+        <div class="pf-donut-layout">
+          <div class="pf-donut-box">
+            <canvas id="chart-income-expense-pie"></canvas>
+            <div class="pf-donut-center">
+              <span class="pf-donut-center-lbl">Net Balance</span>
+              <strong class="pf-donut-center-val text-positive" id="chart-center-balance">₹0</strong>
+              <span class="pf-donut-center-sub" id="chart-center-status">Surplus Fund</span>
+            </div>
+          </div>
+
+          <div class="pf-donut-legend">
+            <div class="pf-legend-row">
+              <span class="pf-dot pf-dot-income"></span>
+              <div>
+                <div class="pf-legend-title">Income</div>
+                <div class="pf-legend-val text-positive">
+                  <span id="dist-total-income">₹0</span>
+                  (<span id="dist-income-pct">0%</span>)
+                </div>
+              </div>
+            </div>
+
+            <div class="pf-legend-row">
+              <span class="pf-dot pf-dot-expense"></span>
+              <div>
+                <div class="pf-legend-title">Expenses</div>
+                <div class="pf-legend-val text-negative">
+                  <span id="dist-total-expense">₹0</span>
+                  (<span id="dist-expense-pct">0%</span>)
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="pf-link-btn pf-link-btn-flush" id="btn-home-to-records">
+              View all transactions &rarr;
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- 3. Net Balance -->
-      <div class="kpi-card">
-        <div class="kpi-top-row">
-          <div class="kpi-title-wrap">
-            <span class="kpi-title">Net Balance</span>
-          </div>
-          <div class="kpi-icon-badge icon-balance-bg">⚖️</div>
-        </div>
-        <div class="kpi-stat-number" id="stat-net-balance">₹0</div>
-        <div class="kpi-footer-row">
-          <span>Fund Status:</span>
-          <span class="status-chip chip-positive" id="stat-balance-badge">Surplus Fund</span>
-        </div>
-      </div>
-
-      <!-- 4. Activity & Documents -->
-      <div class="kpi-card">
-        <div class="kpi-top-row">
-          <div class="kpi-title-wrap">
-            <span class="kpi-title">Accounts Activity</span>
-          </div>
-          <div class="kpi-icon-badge icon-activity-bg">📊</div>
-        </div>
-        <div class="kpi-stat-number" id="stat-total-count">0 Total</div>
-        <div class="kpi-footer-row">
-          <span>Avg. Flow: <strong id="stat-avg-amount">₹0</strong></span>
-          <span class="status-chip chip-neutral" id="stat-invoice-count">0 Invoices</span>
-        </div>
-      </div>
     </section>
 
-    <!-- Visual Charts Row -->
-    <section class="finance-charts-grid">
-      <!-- Income vs Expense Distribution & Net Balance Card -->
-      <div class="chart-card finance-distribution-card">
-        <div class="chart-card-header">
-          <div class="chart-header-titles">
-            <div class="chart-header-main-title">
-              <span class="chart-header-icon">📊</span>
-              <h3>Income vs Expense Distribution</h3>
-            </div>
-            <span>Total Income, Expenses &amp; Net Balance Breakdown</span>
-          </div>
-          <div class="chart-header-net-pill" id="dist-header-net-badge">
-            <span class="pill-label">Net Balance:</span>
-            <strong id="dist-net-balance" class="text-positive">₹0</strong>
-          </div>
-        </div>
-
-        <div class="distribution-card-body">
-          <!-- Left: Doughnut Chart with Center Net Balance Overlay -->
-          <div class="distribution-chart-col">
-            <div class="chart-wrapper distribution-chart-wrapper">
-              <canvas id="chart-income-expense-pie"></canvas>
-              <!-- Center Overlay showing Net Balance -->
-              <div class="chart-center-overlay" id="chart-center-overlay">
-                <span class="chart-center-lbl">Net Balance</span>
-                <strong class="chart-center-val text-positive" id="chart-center-balance">₹0</strong>
-                <span class="status-chip chip-positive" id="chart-center-status">Surplus Fund</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Summary Metrics Breakdown & Flow Progress -->
-          <div class="distribution-stats-col">
-            <div class="dist-stat-cards">
-              <!-- Income Mini Card -->
-              <div class="dist-stat-item dist-stat-income">
-                <div class="dist-stat-header">
-                  <span class="dist-dot dot-income"></span>
-                  <span class="dist-stat-title">Total Income</span>
-                </div>
-                <div class="dist-stat-val text-positive" id="dist-total-income">₹0</div>
-                <div class="dist-stat-footer">
-                  <span id="dist-income-pct" class="dist-pct-tag">0%</span>
-                  <span class="dist-sub-info" id="dist-income-count">0 records</span>
-                </div>
-              </div>
-
-              <!-- Expense Mini Card -->
-              <div class="dist-stat-item dist-stat-expense">
-                <div class="dist-stat-header">
-                  <span class="dist-dot dot-expense"></span>
-                  <span class="dist-stat-title">Total Expenses</span>
-                </div>
-                <div class="dist-stat-val text-negative" id="dist-total-expense">₹0</div>
-                <div class="dist-stat-footer">
-                  <span id="dist-expense-pct" class="dist-pct-tag">0%</span>
-                  <span class="dist-sub-info" id="dist-expense-count">0 records</span>
-                </div>
-              </div>
-
-              <!-- Net Balance Mini Card -->
-              <div class="dist-stat-item dist-stat-balance">
-                <div class="dist-stat-header">
-                  <span class="dist-dot dot-balance"></span>
-                  <span class="dist-stat-title">Net Balance</span>
-                </div>
-                <div class="dist-stat-val text-positive" id="dist-card-net-balance">₹0</div>
-                <div class="dist-stat-footer">
-                  <span class="status-chip chip-positive" id="dist-card-status-badge">Surplus Fund</span>
-                  <span class="dist-sub-info" id="dist-net-rate">0% margin</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Proportional Ratio Comparison Bar -->
-            <div class="dist-ratio-wrapper">
-              <div class="dist-ratio-labels">
-                <span>Cash Flow Distribution Ratio</span>
-                <span class="dist-ratio-legend">
-                  <span class="legend-color-income"></span> Income
-                  <span class="legend-color-expense"></span> Expenses
-                </span>
-              </div>
-              <div class="dist-ratio-track">
-                <div class="dist-ratio-bar dist-ratio-income" id="dist-ratio-bar-income" style="width: 50%;"></div>
-                <div class="dist-ratio-bar dist-ratio-expense" id="dist-ratio-bar-expense" style="width: 50%;"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Filter & Search Toolbar -->
-    <section class="finance-toolbar">
-      <div class="toolbar-top-row">
-        <!-- Quick Type Selector -->
-        <div class="type-filter-group" role="tablist">
-          <button type="button" class="type-filter-btn active" data-type="all">
-            All Records <span>(0)</span>
-          </button>
-          <button type="button" class="type-filter-btn" data-type="income">
-            🟢 Income <span>(0)</span>
-          </button>
-          <button type="button" class="type-filter-btn" data-type="expense">
-            🔴 Expenses <span>(0)</span>
-          </button>
-        </div>
-
-        <!-- Sort Select & Reset -->
-        <div class="filter-selects-wrap">
-          <select id="filter-sort" class="form-select" style="font-size: 0.85rem; padding: 0.45rem 0.75rem;">
-            <option value="date-desc">Sort: Date (Newest first)</option>
-            <option value="date-asc">Sort: Date (Oldest first)</option>
-            <option value="amount-desc">Sort: Amount (High to Low)</option>
-            <option value="amount-asc">Sort: Amount (Low to High)</option>
-            <option value="title-asc">Sort: Title (A - Z)</option>
-          </select>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-reset-filters"
-            style="font-size: 0.82rem; padding: 0.45rem 0.75rem;">
-            ↺ Reset
-          </button>
-        </div>
-      </div>
-
-      <div class="toolbar-bottom-row">
-        <!-- Search Input -->
-        <div class="search-field-wrap">
-          <svg viewBox="0 0 24 24">
-            <path
-              d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+    <!-- ================================================================
+         SCREEN 2: DEDICATED RECORDS PAGE (Search, Filters & Sorting)
+         ================================================================ -->
+    <section class="pf-view" id="view-records">
+      <div class="pf-section-top">
+        <h2 class="pf-section-heading">Transaction Records</h2>
+        <button type="button" class="pf-download-btn" id="btn-export-csv-records">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          <input type="text" id="finance-search" class="form-control"
-            placeholder="Search by title, ID, person, note, item, or amount...">
+          <span>CSV</span>
+        </button>
+      </div>
+
+      <!-- Filter & Search Toolbar -->
+      <section class="finance-toolbar">
+        <div class="toolbar-top-row">
+          <div class="type-filter-group" role="tablist">
+            <button type="button" class="type-filter-btn active" data-type="all">
+              All <span>(0)</span>
+            </button>
+            <button type="button" class="type-filter-btn" data-type="income">
+              Income <span>(0)</span>
+            </button>
+            <button type="button" class="type-filter-btn" data-type="expense">
+              Expense <span>(0)</span>
+            </button>
+          </div>
+
+          <div class="filter-selects-wrap">
+            <select id="filter-sort" class="form-select pf-select-compact" aria-label="Sort transactions">
+              <option value="date-desc">Newest first</option>
+              <option value="date-asc">Oldest first</option>
+              <option value="amount-desc">Amount: High to Low</option>
+              <option value="amount-asc">Amount: Low to High</option>
+              <option value="title-asc">Title (A - Z)</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm pf-btn-compact" id="btn-reset-filters">
+              Reset
+            </button>
+          </div>
         </div>
 
-        <!-- Category & Payment Selects -->
-        <div class="filter-selects-wrap">
-          <select id="filter-category" class="form-select" style="font-size: 0.85rem; padding: 0.45rem 0.75rem;">
-            <option value="all">All Categories</option>
-          </select>
-          <select id="filter-payment" class="form-select" style="font-size: 0.85rem; padding: 0.45rem 0.75rem;">
-            <option value="all">All Payment Modes</option>
-          </select>
+        <div class="toolbar-bottom-row">
+          <div class="search-field-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+            </svg>
+            <input type="text" id="finance-search" class="form-control" aria-label="Search transactions"
+              placeholder="Search title, ID, person, note, or amount...">
+          </div>
+
+          <div class="filter-selects-wrap">
+            <select id="filter-category" class="form-select pf-select-compact" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+            </select>
+            <select id="filter-payment" class="form-select pf-select-compact" aria-label="Filter by payment mode">
+              <option value="all">All Payment Modes</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Empty State -->
+      <div id="finance-empty-state" class="empty-state-card pf-hidden">
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </div>
+        <h3>No Transactions Found</h3>
+        <p>No records matched your search or active filter criteria.</p>
+        <button class="btn btn-primary btn-sm" id="btn-empty-reset" type="button">Clear All Filters</button>
+      </div>
+
+      <!-- Mobile Transaction Cards -->
+      <div class="pf-txn-card-list" id="finance-cards-container"></div>
+
+      <!-- Desktop Transactions Table -->
+      <div class="finance-table-card" id="finance-table-wrapper">
+        <div class="table-responsive">
+          <table class="finance-table">
+            <thead>
+              <tr>
+                <th class="pf-col-date">Date &amp; ID</th>
+                <th class="pf-col-type">Type</th>
+                <th>Title &amp; Description</th>
+                <th class="pf-col-cat">Category</th>
+                <th class="pf-col-mode">Mode</th>
+                <th class="pf-col-handler">Handled By</th>
+                <th class="pf-col-amount text-right">Amount</th>
+                <th class="pf-col-actions text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="finance-table-body"></tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- Loading Skeleton Shimmer -->
-    <div id="finance-skeleton" style="display: none; padding: 2rem 0; text-align: center;">
-      <div class="loading-spinner" style="margin: 0 auto 1rem; width: 36px; height: 36px; border-width: 3px;"></div>
-      <p style="color: #64748b; font-weight: 600;">Fetching live transaction records from Google Sheet...</p>
-    </div>
-
-    <!-- Empty State -->
-    <div id="finance-empty-state" class="empty-state-card" style="display: none;">
-      <div class="empty-icon">🔍</div>
-      <h3>No Transactions Found</h3>
-      <p>No records matched your search or active filter criteria.</p>
-      <button class="btn btn-primary btn-sm" id="btn-empty-reset" type="button">Clear All Filters</button>
-    </div>
-
-    <!-- Transactions Data Table (Desktop & Tablet with Smooth Horizontal Scroll) -->
-    <div class="finance-table-card" id="finance-table-wrapper">
-      <div class="table-responsive">
-        <table class="finance-table">
-          <thead>
-            <tr>
-              <th style="width: 140px;">Date &amp; ID</th>
-              <th style="width: 100px;">Type</th>
-              <th>Title &amp; Description</th>
-              <th style="width: 130px;">Category</th>
-              <th style="width: 90px;">Mode</th>
-              <th style="width: 120px;">Handled By</th>
-              <th style="width: 120px;" class="text-right">Amount</th>
-              <th style="width: 120px;" class="text-center">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="finance-table-body">
-            <!-- Dynamically populated via js/finance.js -->
-          </tbody>
-        </table>
+    <!-- ================================================================
+         SCREEN 3 & 4: REPORTS (Financial Overview + Summary Report)
+         ================================================================ -->
+    <section class="pf-view" id="view-reports">
+      <div class="pf-section-top">
+        <h2 class="pf-section-heading" id="reports-page-heading">Financial Overview</h2>
+        <button type="button" class="pf-download-btn" id="btn-export-csv" title="Download CSV Report">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download</span>
+        </button>
       </div>
-    </div>
+
+      <!-- Sub-tab Switcher (Overview vs Summary Report) -->
+      <div class="pf-subtab-bar" role="tablist">
+        <button type="button" class="pf-subtab-btn active" data-subtab="overview" role="tab" aria-selected="true">
+          Financial Overview
+        </button>
+        <button type="button" class="pf-subtab-btn" data-subtab="summary" role="tab" aria-selected="false">
+          Summary Report
+        </button>
+      </div>
+
+      <!-- Period Filter Pills -->
+      <div class="pf-period-pills" id="pf-period-pills">
+        <button type="button" class="pf-period-pill active" data-period="all">All Time</button>
+        <button type="button" class="pf-period-pill" data-period="month">This Month</button>
+        <button type="button" class="pf-period-pill" data-period="quarter">Last 3 Months</button>
+        <button type="button" class="pf-period-pill" data-period="year">This Year</button>
+      </div>
+
+      <!-- SUB-VIEW A: FINANCIAL OVERVIEW -->
+      <div id="subview-overview">
+        <!-- Monthly Income vs Expense Line Graph -->
+        <div class="pf-card">
+          <div class="pf-card-header">
+            <h3 class="pf-card-title">Income &amp; Expense Trend</h3>
+            <span class="pf-period-badge" id="overview-period-label">All Time</span>
+          </div>
+          <div class="pf-line-chart-wrap">
+            <canvas id="chart-monthly-trend"></canvas>
+          </div>
+        </div>
+
+        <!-- Cash Flow Distribution Bar -->
+        <div class="pf-card">
+          <div class="pf-card-header pf-card-header-compact">
+            <h3 class="pf-card-title">Cash Flow Distribution</h3>
+          </div>
+          <div class="pf-flow-track">
+            <div class="pf-flow-income" id="overview-flow-income"></div>
+            <div class="pf-flow-expense" id="overview-flow-expense"></div>
+          </div>
+          <div class="pf-flow-legend">
+            <span><span class="pf-dot pf-dot-income pf-dot-inline"></span>Income <strong id="overview-inc-pct">0%</strong></span>
+            <span><span class="pf-dot pf-dot-expense pf-dot-inline"></span>Expense <strong id="overview-exp-pct">0%</strong></span>
+          </div>
+        </div>
+
+        <!-- Quick Access to Income / Expense / Activity Records -->
+        <div class="pf-nav-list">
+          <button type="button" class="pf-nav-row" data-jump-type="income">
+            <div class="pf-nav-row-left">
+              <span class="pf-nav-row-icon pf-icon-income" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                  <polyline points="17 6 23 6 23 12" />
+                </svg>
+              </span>
+              <span class="pf-nav-row-title">Income Records</span>
+            </div>
+            <div class="pf-nav-row-right">
+              <span class="pf-count-pill pf-pill-green" id="ov-income-count">0</span>
+              <span class="pf-chevron" aria-hidden="true">&rsaquo;</span>
+            </div>
+          </button>
+
+          <button type="button" class="pf-nav-row" data-jump-type="expense">
+            <div class="pf-nav-row-left">
+              <span class="pf-nav-row-icon pf-icon-expense" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" />
+                  <polyline points="17 18 23 18 23 12" />
+                </svg>
+              </span>
+              <span class="pf-nav-row-title">Expense Records</span>
+            </div>
+            <div class="pf-nav-row-right">
+              <span class="pf-count-pill pf-pill-red" id="ov-expense-count">0</span>
+              <span class="pf-chevron" aria-hidden="true">&rsaquo;</span>
+            </div>
+          </button>
+
+          <button type="button" class="pf-nav-row" data-jump-type="all">
+            <div class="pf-nav-row-left">
+              <span class="pf-nav-row-icon pf-icon-neutral" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+              </span>
+              <span class="pf-nav-row-title">Accounts Activity</span>
+            </div>
+            <div class="pf-nav-row-right">
+              <span class="pf-count-pill pf-pill-neutral" id="ov-total-count">0</span>
+              <span class="pf-chevron" aria-hidden="true">&rsaquo;</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW B: SUMMARY REPORT -->
+      <div id="subview-summary" class="pf-hidden">
+        <div class="pf-kpi-grid">
+          <div class="pf-kpi-card pf-kpi-income">
+            <div class="pf-kpi-head">
+              <span class="pf-kpi-icon pf-icon-income" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                </svg>
+              </span>
+              <span class="pf-kpi-label">Total Income</span>
+            </div>
+            <div class="pf-kpi-value text-positive" id="sum-income">₹0</div>
+          </div>
+
+          <div class="pf-kpi-card pf-kpi-expense">
+            <div class="pf-kpi-head">
+              <span class="pf-kpi-icon pf-icon-expense" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" />
+                </svg>
+              </span>
+              <span class="pf-kpi-label">Total Expenses</span>
+            </div>
+            <div class="pf-kpi-value text-negative" id="sum-expense">₹0</div>
+          </div>
+
+          <div class="pf-kpi-card pf-kpi-balance">
+            <div class="pf-kpi-head">
+              <span class="pf-kpi-icon pf-icon-income" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+              </span>
+              <span class="pf-kpi-label">Net Balance</span>
+            </div>
+            <div class="pf-kpi-value text-positive" id="sum-net">₹0</div>
+          </div>
+
+          <div class="pf-kpi-card pf-kpi-activity">
+            <div class="pf-kpi-head">
+              <span class="pf-kpi-icon pf-icon-neutral" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+              </span>
+              <span class="pf-kpi-label">Accounts Activity</span>
+            </div>
+            <div class="pf-kpi-value" id="sum-activity">0 Total</div>
+          </div>
+        </div>
+
+        <!-- Summary Donut Distribution -->
+        <div class="pf-card">
+          <div class="pf-card-header">
+            <h3 class="pf-card-title">Income vs Expense Distribution</h3>
+          </div>
+          <div class="pf-donut-layout">
+            <div class="pf-donut-box">
+              <canvas id="chart-summary-pie"></canvas>
+              <div class="pf-donut-center">
+                <span class="pf-donut-center-lbl" id="sum-donut-lbl">Net Balance</span>
+                <strong class="pf-donut-center-val text-positive" id="sum-donut-val">₹0</strong>
+                <span class="pf-donut-center-sub" id="sum-donut-sub">Surplus Fund</span>
+              </div>
+            </div>
+            <div class="pf-donut-legend">
+              <div class="pf-legend-row">
+                <span class="pf-dot pf-dot-income"></span>
+                <div>
+                  <div class="pf-legend-title">Income</div>
+                  <div class="pf-legend-val text-positive" id="sum-legend-income">₹0 (0%)</div>
+                </div>
+              </div>
+              <div class="pf-legend-row">
+                <span class="pf-dot pf-dot-expense"></span>
+                <div>
+                  <div class="pf-legend-title">Expenses</div>
+                  <div class="pf-legend-val text-negative" id="sum-legend-expense">₹0 (0%)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Surplus Indicator Banner -->
+        <div class="pf-surplus-banner" id="sum-surplus-banner">
+          <div class="pf-surplus-icon" id="sum-surplus-icon" aria-hidden="true">✓</div>
+          <div class="pf-surplus-text">
+            <strong id="sum-surplus-title">You are in Surplus</strong>
+            <span id="sum-surplus-desc">Net balance is ₹0 (0% margin)</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================================================================
+         SCREEN 5: MORE / CLUB HUB
+         ================================================================ -->
+    <section class="pf-view" id="view-more">
+      <div class="pf-section-top">
+        <h2 class="pf-section-heading">Club Services &amp; Tools</h2>
+      </div>
+
+      <div class="pf-nav-list pf-nav-list-spaced">
+        <a href="https://quantuma.github.io/Pulari-GoldenCup/" class="pf-nav-row">
+          <div class="pf-nav-row-left">
+            <span class="pf-nav-row-icon pf-icon-gold" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16" />
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+              </svg>
+            </span>
+            <span class="pf-nav-row-title">Pulari Golden Cup</span>
+          </div>
+          <span class="pf-chevron" aria-hidden="true">&rsaquo;</span>
+        </a>
+
+        <a href="dashboard.html" class="pf-nav-row">
+          <div class="pf-nav-row-left">
+            <span class="pf-nav-row-icon pf-icon-income" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+              </svg>
+            </span>
+            <span class="pf-nav-row-title">Monthly Membership Payments</span>
+          </div>
+          <span class="pf-chevron" aria-hidden="true">&rsaquo;</span>
+        </a>
+
+        <a href="games.html" class="pf-nav-row">
+          <div class="pf-nav-row-left">
+            <span class="pf-nav-row-icon pf-icon-neutral" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2" />
+                <line x1="6" y1="12" x2="10" y2="12" />
+                <line x1="8" y1="10" x2="8" y2="14" />
+              </svg>
+            </span>
+            <span class="pf-nav-row-title">Pulari Arcade &amp; Games</span>
+          </div>
+          <span class="pf-chevron" aria-hidden="true">&rsaquo;</span>
+        </a>
+      </div>
+
+      <div class="pf-card">
+        <h3 class="pf-card-title pf-card-title-spaced">Export &amp; Statements</h3>
+        <div class="pf-sheet-grid">
+          <button type="button" class="pf-sheet-btn" id="btn-more-csv">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Download CSV</span>
+          </button>
+          <button type="button" class="pf-sheet-btn" id="btn-print-statement">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span>Print Statement</span>
+          </button>
+        </div>
+      </div>
+    </section>
 
   </main>
 
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="pf-bottom-nav" aria-label="Primary Navigation">
+    <div class="pf-bottom-nav-inner">
+      <button type="button" class="pf-nav-item active" data-view="home">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button type="button" class="pf-nav-item" data-view="records">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+        </svg>
+        <span>Records</span>
+      </button>
+
+      <div class="pf-nav-fab-wrap">
+        <button type="button" class="pf-nav-fab" id="pf-btn-fab" aria-label="Quick Actions" title="Quick Actions">+</button>
+      </div>
+
+      <button type="button" class="pf-nav-item" data-view="reports">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </svg>
+        <span>Reports</span>
+      </button>
+
+      <button type="button" class="pf-nav-item" data-view="more">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="14" y="14" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+        </svg>
+        <span>More</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Quick Actions Bottom Sheet -->
+  <div class="pf-sheet-overlay" id="pf-quick-sheet" role="dialog" aria-modal="true" aria-labelledby="pf-sheet-heading">
+    <div class="pf-sheet">
+      <div class="pf-sheet-handle"></div>
+      <div class="pf-sheet-header">
+        <h3 class="pf-sheet-title" id="pf-sheet-heading">Quick Actions</h3>
+        <button type="button" class="pf-close-btn" id="pf-close-sheet" aria-label="Close quick actions">&times;</button>
+      </div>
+      <div class="pf-sheet-grid">
+        <button type="button" class="pf-sheet-btn" id="sheet-btn-csv"><span>Download CSV</span></button>
+        <button type="button" class="pf-sheet-btn" id="sheet-btn-print"><span>Print Report</span></button>
+        <button type="button" class="pf-sheet-btn" id="sheet-btn-sync"><span>Sync Live Data</span></button>
+        <a href="https://quantuma.github.io/Pulari-GoldenCup/" class="pf-sheet-btn"><span>Golden Cup</span></a>
+        <a href="dashboard.html" class="pf-sheet-btn"><span>Monthly Payments</span></a>
+        <a href="games.html" class="pf-sheet-btn"><span>Club Games</span></a>
+      </div>
+    </div>
+  </div>
+
   <!-- Official Digital Voucher Modal -->
-  <div class="voucher-modal-overlay" id="voucher-modal" role="dialog" aria-modal="true">
+  <div class="voucher-modal-overlay" id="voucher-modal" role="dialog" aria-modal="true" aria-label="Official Transaction Voucher">
     <div class="voucher-modal-wrap">
       <div class="voucher-modal-header-bar">
-        <h4>🧾 Official Transaction Voucher</h4>
+        <h4>Official Transaction Voucher</h4>
         <div class="voucher-header-tools">
-          <button type="button" class="btn btn-outline btn-sm" id="btn-print-voucher" style="padding: 0.35rem 0.75rem;">
-            🖨️ Print
+          <button type="button" class="btn btn-outline btn-sm pf-btn-print-voucher" id="btn-print-voucher">
+            Print
           </button>
-          <button type="button" class="btn-modal-close" id="btn-close-voucher" aria-label="Close modal"
-            style="background:none; border:none; font-size:1.3rem; cursor:pointer; color:#64748b; line-height:1;">
-            ✕
+          <button type="button" class="pf-close-btn" id="btn-close-voucher" aria-label="Close modal">
+            &times;
           </button>
         </div>
       </div>
