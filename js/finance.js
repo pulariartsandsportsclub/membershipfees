@@ -279,19 +279,19 @@
 
     if (elements.netBalance) {
       elements.netBalance.textContent = (net >= 0 ? '+ ' : '- ') + formatINR(Math.abs(net));
-      elements.netBalance.className = 'kpi-stat-number ' + (net >= 0 ? 'text-positive' : 'text-negative');
+      elements.netBalance.className = 'pf-kpi-value ' + (net >= 0 ? 'text-positive' : 'text-negative');
     }
 
     if (elements.balanceBadge) {
       if (net > 0) {
-        elements.balanceBadge.textContent = 'Surplus Fund';
-        elements.balanceBadge.className = 'status-chip chip-positive';
+        elements.balanceBadge.textContent = '✓ Surplus Fund';
+        elements.balanceBadge.className = 'pf-status-pill status-chip chip-positive';
       } else if (net < 0) {
-        elements.balanceBadge.textContent = 'Deficit';
-        elements.balanceBadge.className = 'status-chip chip-negative';
+        elements.balanceBadge.textContent = '! Deficit';
+        elements.balanceBadge.className = 'pf-status-pill status-chip chip-negative';
       } else {
         elements.balanceBadge.textContent = 'Balanced';
-        elements.balanceBadge.className = 'status-chip chip-neutral';
+        elements.balanceBadge.className = 'pf-status-pill status-chip chip-neutral';
       }
     }
 
@@ -1409,6 +1409,11 @@
     const backBtn = document.getElementById('pf-btn-back');
     if (backBtn) {
       backBtn.addEventListener('click', () => switchAppView('home'));
+    }
+
+    const bellBtn = document.getElementById('pf-btn-bell');
+    if (bellBtn) {
+      bellBtn.addEventListener('click', () => switchAppView('records'));
     }
 
     const homeToOverview = document.getElementById('btn-home-to-overview');

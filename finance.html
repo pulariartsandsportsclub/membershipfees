@@ -48,6 +48,14 @@
       </div>
 
       <div class="pf-header-right">
+        <button type="button" class="pf-icon-btn" id="pf-btn-bell" aria-label="View recent activity"
+          title="View recent transactions">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+        </button>
         <button type="button" class="pf-icon-btn" id="btn-finance-refresh" aria-label="Refresh financial data"
           title="Reload fresh data from Google Sheet">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -75,27 +83,20 @@
          ================================================================ -->
     <section class="pf-view active" id="view-home">
 
-      <!-- Pulari Golden Cup Promotional Banner -->
-      <a href="https://quantuma.github.io/Pulari-GoldenCup/" class="pf-promo-banner" id="btn-golden-cup">
-        <div class="pf-promo-left">
-          <div class="pf-promo-trophy" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+      <!-- Compact Club Financial Ledger Banner -->
+      <div class="pf-ledger-banner" role="region" aria-label="Club Financial Ledger">
+        <div class="pf-ledger-banner-left">
+          <span class="pf-ledger-banner-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-              <path d="M4 22h16" />
-              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
-              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
             </svg>
-          </div>
-          <div class="pf-promo-text">
-            <h2>Pulari Golden Cup</h2>
-            <p>Income and expense report</p>
-          </div>
+          </span>
+          <span class="pf-ledger-banner-title">Club Financial Ledger 2026-27</span>
         </div>
-        <span class="pf-promo-cta">View Details &rarr;</span>
-      </a>
+
+      </div>
 
       <!-- Quick-Access Buttons (Golden Cup, Games, Membership) -->
       <div class="pf-quick-grid">
@@ -195,7 +196,7 @@
           </div>
           <div class="pf-kpi-value text-positive" id="stat-net-balance">₹0</div>
           <div class="pf-kpi-sub">
-            <span id="stat-balance-badge">Surplus Fund</span>
+            <span class="pf-status-pill" id="stat-balance-badge">Surplus Fund</span>
           </div>
         </div>
 
@@ -205,15 +206,23 @@
             <span class="pf-kpi-icon pf-icon-neutral" aria-hidden="true">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
               </svg>
             </span>
             <span class="pf-kpi-label">Accounts Activity</span>
           </div>
           <div class="pf-kpi-value" id="stat-total-count">0 Total</div>
-          <div class="pf-kpi-sub">
-            <span>Avg: <strong id="stat-avg-amount">₹0</strong></span>
-            <span id="stat-invoice-count">0 Bills</span>
+          <div class="pf-activity-split">
+            <div class="pf-activity-col">
+              <span class="pf-activity-lbl">Avg.</span>
+              <strong id="stat-avg-amount">₹0</strong>
+            </div>
+            <div class="pf-activity-divider" aria-hidden="true"></div>
+            <div class="pf-activity-col">
+              <span id="stat-invoice-count">0 Invoices</span>
+            </div>
           </div>
         </div>
       </div>
@@ -221,7 +230,17 @@
       <!-- Income vs Expense Donut Card -->
       <div class="pf-card">
         <div class="pf-card-header">
-          <h3 class="pf-card-title">Income vs Expense</h3>
+          <div class="pf-card-title-wrap">
+            <span class="pf-kpi-icon pf-icon-income" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+            </span>
+            <h3 class="pf-card-title">Income vs Expense</h3>
+          </div>
           <button type="button" class="pf-link-btn" id="btn-home-to-overview">
             Overview &rsaquo;
           </button>
@@ -240,22 +259,24 @@
           <div class="pf-donut-legend">
             <div class="pf-legend-row">
               <span class="pf-dot pf-dot-income"></span>
-              <div>
+              <div class="pf-legend-info">
                 <div class="pf-legend-title">Income</div>
-                <div class="pf-legend-val text-positive">
-                  <span id="dist-total-income">₹0</span>
-                  (<span id="dist-income-pct">0%</span>)
+                <div class="pf-legend-bottom">
+                  <strong class="pf-legend-val" id="dist-total-income">₹0</strong>
+                  <span class="pf-legend-pct" id="dist-income-pct">0%</span>
                 </div>
               </div>
             </div>
 
+            <div class="pf-legend-divider" aria-hidden="true"></div>
+
             <div class="pf-legend-row">
               <span class="pf-dot pf-dot-expense"></span>
-              <div>
-                <div class="pf-legend-title">Expenses</div>
-                <div class="pf-legend-val text-negative">
-                  <span id="dist-total-expense">₹0</span>
-                  (<span id="dist-expense-pct">0%</span>)
+              <div class="pf-legend-info">
+                <div class="pf-legend-title">Expense</div>
+                <div class="pf-legend-bottom">
+                  <strong class="pf-legend-val" id="dist-total-expense">₹0</strong>
+                  <span class="pf-legend-pct" id="dist-expense-pct">0%</span>
                 </div>
               </div>
             </div>

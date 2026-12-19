@@ -97,22 +97,22 @@ body.finance-app-page :focus-visible {
   outline-offset: 2px;
 }
 
-/* ---------- Frosted White Sticky Header ---------- */
+/* ---------- Deep Navy-to-Emerald Wave Header ---------- */
 .pf-header {
   position: sticky;
   top: 0;
   z-index: 90;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: var(--pf-text);
-  border-bottom: 1px solid var(--pf-border);
+  background:
+    radial-gradient(circle at 92% 110%, rgba(16, 185, 129, 0.72) 0%, rgba(16, 185, 129, 0) 46%),
+    linear-gradient(125deg, #0b1e46 0%, #163a82 55%, #0f4c75 100%);
+  color: #ffffff;
+  padding-bottom: 22px;
 }
 
 .pf-header-inner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: var(--space-3) var(--space-4);
+  padding: 0.95rem var(--space-4) 0.75rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -130,20 +130,19 @@ body.finance-app-page :focus-visible {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: var(--pf-radius-sm);
-  background: var(--pf-card);
-  border: 1px solid var(--pf-border);
-  color: var(--pf-text);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+  transition: background var(--transition-fast);
 }
 
 .pf-header-back:hover {
-  background: var(--pf-surface-subtle);
-  border-color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .pf-header-back.visible {
@@ -151,13 +150,12 @@ body.finance-app-page :focus-visible {
 }
 
 .pf-logo {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1.5px solid var(--pf-border);
+  border: 2px solid rgba(255, 255, 255, 0.85);
   background: #ffffff;
-  box-shadow: var(--shadow-sm);
   flex-shrink: 0;
 }
 
@@ -168,10 +166,10 @@ body.finance-app-page :focus-visible {
 .pf-brand-text h1 {
   margin: 0;
   font-family: var(--pf-font-display);
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 800;
-  letter-spacing: -0.025em;
-  color: var(--pf-text);
+  letter-spacing: -0.02em;
+  color: #ffffff;
   line-height: 1.22;
   white-space: nowrap;
   overflow: hidden;
@@ -181,8 +179,8 @@ body.finance-app-page :focus-visible {
 .pf-brand-text span {
   display: block;
   font-size: 0.72rem;
-  color: var(--pf-muted);
-  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 500;
   letter-spacing: 0.01em;
   white-space: nowrap;
   overflow: hidden;
@@ -197,23 +195,21 @@ body.finance-app-page :focus-visible {
 }
 
 .pf-icon-btn {
-  width: 42px;
-  height: 42px;
-  border-radius: var(--pf-radius-sm);
-  background: var(--pf-card);
-  border: 1px solid var(--pf-border);
-  color: var(--pf-text);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+  transition: background var(--transition-fast);
 }
 
 .pf-icon-btn:hover {
-  background: var(--pf-surface-subtle);
-  border-color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .pf-icon-btn.is-spinning svg {
@@ -226,11 +222,16 @@ body.finance-app-page :focus-visible {
   }
 }
 
-/* ---------- Main Container & Views ---------- */
+/* ---------- Main Container & Curved Sheet Overlap ---------- */
 .pf-main {
+  position: relative;
+  z-index: 91;
   max-width: 1120px;
-  margin: 0 auto;
-  padding: var(--space-4);
+  margin: -18px auto 0;
+  background: var(--pf-bg);
+  border-top-left-radius: 22px;
+  border-top-right-radius: 22px;
+  padding: 1.1rem var(--space-4) var(--space-4);
 }
 
 .pf-view {
@@ -275,97 +276,58 @@ body.finance-app-page :focus-visible {
   margin: 0;
 }
 
-/* ---------- Executive Promotional Banner ---------- */
-.pf-promo-banner {
-  position: relative;
+/* ---------- Compact Club Financial Ledger Banner ---------- */
+.pf-ledger-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--border-radius-lg);
-  background: linear-gradient(125deg, #0f172a 0%, #1e293b 65%, #1e3a8a 100%);
-  color: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.9);
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
-  margin-bottom: var(--space-4);
-  text-decoration: none;
-  overflow: hidden;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  gap: var(--space-2);
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #ffffff 0%, #f0f5ff 100%);
+  border: 1px solid #dbeafe;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-3);
 }
 
-.pf-promo-banner::after {
-  content: '';
-  position: absolute;
-  right: -30px;
-  top: -35px;
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(251, 191, 36, 0.22) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.pf-promo-banner:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
-}
-
-.pf-promo-left {
+.pf-ledger-banner-left {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   min-width: 0;
-  z-index: 1;
 }
 
-.pf-promo-trophy {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-  color: #92400e;
-  display: flex;
+.pf-ledger-banner-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
 }
 
-.pf-promo-text h2 {
-  margin: 0;
+.pf-ledger-banner-title {
   font-family: var(--pf-font-display);
-  font-size: 1.05rem;
+  font-size: 0.84rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #ffffff;
+  letter-spacing: -0.01em;
+  color: var(--pf-text);
 }
 
-.pf-promo-text p {
-  margin: 2px 0 0;
-  font-size: 0.76rem;
-  color: #cbd5e1;
-  font-weight: 500;
-}
-
-.pf-promo-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  background: #ffffff;
-  color: #0f172a;
-  font-weight: 700;
-  font-size: 0.76rem;
-  padding: 0.45rem 0.85rem;
+.pf-ledger-banner-tag {
+  font-size: 0.64rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 2px 8px;
   border-radius: 999px;
-  white-space: nowrap;
-  z-index: 1;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  transition: transform var(--transition-fast);
-}
-
-.pf-promo-banner:hover .pf-promo-cta {
-  transform: translateX(2px);
+  flex-shrink: 0;
 }
 
 /* ---------- Quick Access 3-Button Grid (Pro White Cards) ---------- */
@@ -453,40 +415,49 @@ body.finance-app-page :focus-visible {
 
 .pf-kpi-card {
   background: var(--pf-card);
-  border-radius: var(--pf-radius);
-  padding: var(--space-4);
+  border-radius: 16px;
+  padding: 0.95rem 1rem;
   border: 1px solid var(--pf-border);
   box-shadow: var(--pf-shadow);
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 0.45rem;
   position: relative;
   overflow: hidden;
 }
 
-.pf-kpi-card::before {
+.pf-kpi-card::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.22;
 }
 
-.pf-kpi-income::before {
-  background: var(--pf-green);
+.pf-kpi-income::after {
+  top: -36px;
+  right: -24px;
+  background: radial-gradient(circle, #10b981 0%, transparent 70%);
 }
 
-.pf-kpi-expense::before {
-  background: var(--pf-red);
+.pf-kpi-expense::after {
+  top: -36px;
+  right: -24px;
+  background: radial-gradient(circle, #ef4444 0%, transparent 70%);
 }
 
-.pf-kpi-balance::before {
-  background: var(--pf-indigo);
+.pf-kpi-balance::after {
+  bottom: -36px;
+  right: -24px;
+  background: radial-gradient(circle, #10b981 0%, transparent 70%);
 }
 
-.pf-kpi-activity::before {
-  background: #0f172a;
+.pf-kpi-activity::after {
+  bottom: -36px;
+  right: -24px;
+  background: radial-gradient(circle, #6366f1 0%, transparent 70%);
 }
 
 .pf-kpi-head {
@@ -496,9 +467,9 @@ body.finance-app-page :focus-visible {
 }
 
 .pf-kpi-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -526,16 +497,17 @@ body.finance-app-page :focus-visible {
 }
 
 .pf-kpi-label {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--pf-muted);
+  letter-spacing: 0.04em;
+  color: var(--pf-text);
+  line-height: 1.2;
 }
 
 .pf-kpi-value {
   font-family: var(--pf-font-display);
-  font-size: 1.38rem;
+  font-size: 1.48rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
@@ -552,6 +524,62 @@ body.finance-app-page :focus-visible {
   color: var(--pf-muted);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+
+.pf-kpi-income .pf-kpi-sub {
+  background: var(--pf-green-bg);
+  padding: 0.32rem 0.55rem;
+  border-radius: 8px;
+}
+
+.pf-kpi-expense .pf-kpi-sub {
+  background: var(--pf-red-bg);
+  padding: 0.32rem 0.55rem;
+  border-radius: 8px;
+}
+
+.pf-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #dcfce7;
+  color: #047857;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+}
+
+.pf-activity-split {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 2px;
+  font-size: 0.74rem;
+  color: var(--pf-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-activity-col {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.pf-activity-col strong {
+  color: var(--pf-text);
+  font-weight: 800;
+}
+
+.pf-activity-lbl {
+  font-size: 0.68rem;
+  color: var(--pf-muted);
+}
+
+.pf-activity-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--pf-border);
 }
 
 .text-positive {
@@ -700,26 +728,62 @@ body.finance-app-page :focus-visible {
   font-weight: 700;
 }
 
+.pf-card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .pf-donut-legend {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 0.65rem;
+  padding-left: 0.85rem;
+  border-left: 1px solid var(--pf-border);
+}
+
+@media (max-width: 420px) {
+  .pf-donut-legend {
+    padding-left: 0;
+    border-left: none;
+  }
 }
 
 .pf-legend-row {
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--pf-radius-sm);
-  background: var(--pf-surface-hover);
-  border: 1px solid var(--pf-border);
+}
+
+.pf-legend-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.pf-legend-bottom {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 2px;
+}
+
+.pf-legend-pct {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--pf-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-legend-divider {
+  height: 1px;
+  background: var(--pf-border);
 }
 
 .pf-dot {
   width: 10px;
   height: 10px;
-  border-radius: 3px;
+  border-radius: 50%;
   margin-top: 4px;
   flex-shrink: 0;
 }
@@ -738,16 +802,16 @@ body.finance-app-page :focus-visible {
 }
 
 .pf-legend-title {
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.76rem;
+  font-weight: 600;
   color: var(--pf-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .pf-legend-val {
-  font-size: 0.92rem;
+  font-family: var(--pf-font-display);
+  font-size: 0.96rem;
   font-weight: 800;
+  color: var(--pf-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1311,9 +1375,9 @@ body.finance-app-page .btn-invoice:hover {
 }
 
 .pf-nav-item.active {
-  color: var(--pf-text);
-  background: var(--pf-surface-subtle);
-  box-shadow: inset 0 -2px 0 var(--pf-accent);
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-radius: 12px;
 }
 
 .pf-nav-fab-wrap {
@@ -1323,19 +1387,19 @@ body.finance-app-page .btn-invoice:hover {
 }
 
 .pf-nav-fab {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  border: 3px solid #ffffff;
-  background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+  border: 4px solid #ffffff;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
   color: #ffffff;
-  font-size: 1.45rem;
+  font-size: 1.55rem;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: -18px;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+  margin-top: -22px;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
   cursor: pointer;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
@@ -1508,7 +1572,6 @@ body.finance-app-page .modal-backdrop {
   .pf-sheet-overlay,
   .pf-header-right,
   .pf-quick-grid,
-  .pf-promo-banner,
   .finance-toolbar {
     display: none !important;
   }
